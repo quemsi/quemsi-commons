@@ -10,7 +10,8 @@
 		<maven.compiler.target>21</maven.compiler.target>
 		<maven.compiler.source>21</maven.compiler.source>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-		<local.dist.repository>file:///workspace/local-dist-repository/</local.dist.repository>
+		<nexus.releases.url>http://dev.quemsi.test/repository/maven-releases/</nexus.releases.url>
+		<nexus.snapshots.url>http://dev.quemsi.test/repository/maven-snapshots/</nexus.snapshots.url>
 	</properties>
 	<scm>
 		<developerConnection>scm:git:https://github.com/quemsi/quemsi-commons.git</developerConnection>
@@ -18,9 +19,13 @@
 	</scm>
 	<distributionManagement>
 		<repository>
-			<id>maven-repository</id>
-			<url>${local.dist.repository}</url>
+			<id>maven-releases</id>
+			<url>${nexus.releases.url}</url>
 		</repository>
+		<snapshotRepository>
+			<id>maven-snapshots</id>
+			<url>${nexus.snapshots.url}</url>
+		</snapshotRepository>
 	</distributionManagement>
 	<dependencies>
 		<dependency>
