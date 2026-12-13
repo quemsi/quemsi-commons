@@ -1,6 +1,7 @@
 package com.quemsi.commons.util;
 
 import java.math.BigDecimal;
+import java.util.Comparator;
 import java.util.LinkedList;
 import java.util.Map;
 import java.util.function.BiFunction;
@@ -79,6 +80,14 @@ public class CommonOps {
 	}
 	public static int compareToWithDefZero(BigDecimal n1, BigDecimal n2) {
 		return orZero(n1).compareTo(orZero(n2));
+	}
+	public static int compateToWithDefEmpty(String n1, String n2) {
+		String o1 = orDefault(n1, "");
+		String o2 = orDefault(n2, "");
+		return o1.compareTo(o2);
+	}
+	public static Comparator<String> comparatorWithDefEmpty(String n1, String n2) {
+		return (o1, o2) -> compateToWithDefEmpty(o1, o2);
 	}
 	public static String stringOf(Object obj){
 		if(obj == null){
